@@ -76,7 +76,8 @@ To ensure the long-term health and future-proof its network, ALQO has decided to
 -   **Masternodes**. The ALQO network constitutes a 2-tier architecture, where the first tier is the protocol level, mining and staking and the blockchain itself. The second layer is its masternode array, being a large network of high availability dedicated servers operated by users. These users provide enhanced services to the network (such as faster transactions, anonymous transactions, voting validation and others) as well as contain a full copy of the blockchain. Masternodes require a collateral of 10,000 ALQO to operate in order to ensure that launching malicious nodes is too costly for a potential attacker, and nodes are paid in ALQO for their services. Since these are dedicated and powerful servers, they can better handle the increasing load of a larger chain than an average desktop machine or smartphone.
     
 -   **MVCs on Liberio**. A Minimum Viable Chain (MVC) is the shortest possible blockchain that can still handle incoming transactions, with sufficient history to be compatible with future blocks. The wallet that runs such an MVC is known as a thin client as it does not maintain a full copy of the blockchain. This has the utility providing chain continuity as well as make each device a full node without sacrificing a significant amount of storage and computational resources. Combined with the Quark algorithm, each device will also be able to mine and create new blocks, allowing for the full participation of all end users. We have determined that the ideal size is the 20 most recent blocks, which is sufficient in length and takes up no more than 80MB of local storage and can dynamically change if needed. In comparison, popular social media and messenger apps often take up hundreds of MBs to entire GBs on a user's mobile device, so we do not expect this to cause any storage bottlenecks. This will be handled by our in-house wallet, Liberio.
-    
+
+*Liberio has been deprecated from use as of November 2019    
 
 We would like to highlight that this paper deals with the long-term challenges many cryptocurrency projects face on their path to global adoption, the solutions ALQO offers, and an overview of its features and attributes from both commercial and technical standpoints. This paper, however, does not deal with the upcoming Palacio framework, as it is still kept in confidence until its final design can be made public around end of 2017. The Palacio framework will be a major key differentiator and add some beautiful complexity that will facilitate and ensure ALQO's commercial adoption and success in years to come. Given its nature, Palacio will require a separate paper that will follow this one.
 
@@ -102,91 +103,23 @@ Main Influence: Dashpay [2]
 
 During its first year of operation, the ALQO network will rely on a Proof of Work consensus algorithm. As mentioned previously, Proof of Work is the process by which miners, individuals who dedicate their computational resources to solve difficult mathematical challenges, prove that they have done the necessary work required by the network to validate blocks, which are data containers for a large list of new transactions. It is referred to as a consensus algorithm because a majority of overall mining processing power is needed in order to enforce any new protocol update proposal.
 
-To motivate miners to participate in the mining process and cover their costs, the first miner to find a new block is compensated for their efforts. This introduces an element of economic competition between miners and prevents the network from being attacked as attacks become too costly and thus, economically unviable. As ALQO uses the ASIC-resistant Quark Algorithm [3] previously mentioned, any party can participate in the mining process regardless of their device type and hardware capabilities, which prevents the concentration and centralization of decision-making power in the hands of the few and enables a truly democratic process.
+To motivate miners to participate in the mining process and cover their costs, the first miner to find a new block is compensated for their efforts. This introduces an element of economic competition between miners and prevents the network from being attacked as attacks become too costly and thus, economically nonviable. As ALQO uses the ASIC-resistant Quark Algorithm [3] previously mentioned, any party can participate in the mining process regardless of their device type and hardware capabilities, which prevents the concentration and centralization of decision-making power in the hands of the few and enables a truly democratic process.
 
 ALQO's block time is set at 60 seconds, meaning the network aims for blocks to be created every 60 seconds. This aim is facilitated by what is known as a difficulty retargeting algorithm, which increases or decreases the difficulty of finding a block in proportion to the total hashing rate (processing power) being contributed to the network. If, for example, the hashing rate suddenly doubles, the difficulty will increase to ensure that blocks are not recovered every 30 seconds and vice versa. This is of extreme importance as we have witnessed the danger of a frozen blockchain with Bitcoin, whose retargeting algorithm adjusts every 2016 blocks, or every 14 days at 10 minutes per blocks. This means that if mining power suddenly drops (due to lowered mining profitability for instance), it will take the network two weeks to lower the difficulty accordingly, during which time the blockchain could grind to a halt. To prevent this from happening, ALQO's algorithm adjusts the difficulty level every block, or every 60 seconds.
 
-As we have seen, the risks of high inflation and its devaluing implications on national currencies, ALQO attempts to reverse this trend by offering an ever-decreasing emission rate, which ensures it remains a disinflationary currency in nature. This was designed to preserve and protect ALQO's innate coin value. Please refer to the table below to see ALQO's coin emission schedule per stage (or Epoch); the distribution of miners rewards vs. masternode operator rewards are listed next to each stag.
+As we have seen, the risks of high inflation and its devaluing implications on national currencies, ALQO attempts to reverse this trend by offering an ever-decreasing emission rate, which ensures it remains a disinflationary currency in nature. This was designed to preserve and protect ALQO's innate coin value. Please refer to the table below to see ALQO's coin emission schedule per stage (or Epoch); the distribution of miners rewards vs. masternode operator rewards are listed next to each stage.
 
-Block Height
-
-Reward Amount
-
-Masternodes
-
-Miners
-
-DevFee
-
-Block 2 - 86400
-
-200 XLQ
-
-Masternodes 40 XLQ
-
-Miners 160 XLQ
-
-0 XLQ
-
-Block 86401 - 151200
-
-150 XLQ
-
-Masternodes 37,5 XLQ
-
-Miners 112,5 XLQ
-
-0 XLQ
-
-Block 151201 - 225000
-
-125 XLQ
-
-Masternodes 37,5 XLQ
-
-Miners 87,5 XLQ
-
-0 XLQ
-
-Block 225001 - 302400
-
-125 XLQ
-
-Masternodes 75 XLQ
-
-Miners 43,75 XLQ
-
-6,25 XLQ
-
-Block 302401 - 345600
-
-100 XLQ
-
-Masternodes 60 XLQ
-
-Miners 35 XLQ
-
-5 XLQ
-
-Block 345601 - 388800
-
-75 XLQ
-
-Masternodes 45 XLQ
-
-Miners 26,25 XLQ
-
-3,75 XLQ
-
-Block 388801 - 475200
-
-50 XLQ
-
-Masternodes 30 XLQ
-
-Miners 17,5 XLQ
-
-2,5 XLQ
+<table>
+  <tr><th>Block Height</th><th>Reward Amount</th><th>Masternodes</th><th>Miners</th><th>Dev fee</th></tr>
+  <tr><td>Block 2 - 86400</td><td>200 XLQ</td><td>   Masternodes 40 XLQ</td><td>Miners 160 XLQ</td><td>0 XLQ</td></tr>
+<tr><td>Block 86401 - 151200</td><td>150 XLQ</td><td>  Masternodes 37,5 XLQ</td><td>Miners 112,5 XLQ</td><td>0 XLQ</td></tr>
+<tr><td>Block 151201 - 225000</td><td>125 XLQ</td><td>  Masternodes 37,5 XLQ</td><td>Miners 87,5 XLQ</td><td>0 XLQ</td></tr>
+<tr><td>Block 225001 - 302400</td><td>125 XLQ</td><td>  Masternodes 75 XLQ</td><td>Miners 43,75 XLQ</td><td>6,25 XLQ</td></tr>
+<tr><td>Block 302401 - 345600</td><td>100 XLQ</td><td>   Masternodes 60 XLQ</td><td>Miners 35 XLQ</td><td>5 XLQ</td></tr>
+<tr><td>Block 345601 - 388800</td><td>75 XLQ</td><td>      Masternodes 45 XLQ</td><td>Miners 26,25 XLQ</td><td>3,75 XLQ</td></tr>
+<tr><td>Block 388801 - 408960</td><td>50 XLQ</td><td>      Masternodes 30 XLQ</td><td>Miners 17,5 XLQ</td><td>2,5 XLQ</td></tr>
+<tr><td>Block 408961 - 409000</td><td>1 XLQ</td><td>      Masternodes 0.6 XLQ</td><td>Miners 0.35 XLQ</td><td>0.5 XLQ</td></tr>
+</table>
 
 On Block 1 (Genesis Block), 100,000 ALQO were created in order to set up 10 masternodes and support and stabilize the ALQO network (at 10,000 ALQO per node collateral). These are scheduled to be burned later in 2018 and will not be used in any other way.
 
@@ -236,7 +169,7 @@ Masternodes must lock in a large number of coins (exactly 10,000 ALQO as collate
 
 Main Influence: PIVX [4]
 
-While the exact distribution between the rewards paid out to both miners and masternode operators during each stage of the PoW era is hard-set, ALQO utilizes a more dynamic approach to determine the reward distribution between stakers and masternode operators during the PoS era. The underlying logic is that ALQO strives to strike an ideal balance between the number of masternodes operating on the network and the number of coins being staked at any given time. With too few maternodes, advanced services such as anonymity, voting, and instant transaction become less available and difficult to obtain, and with too few coins available for staking, the network as a whole becomes less secure. It also reduces overall market liquidity which will be necessary to power the very large scale commercial applications planned further down the road.
+While the exact distribution between the rewards paid out to both miners and masternode operators during each stage of the PoW era is hard-set, ALQO utilizes a more dynamic approach to determine the reward distribution between stakers and masternode operators during the PoS era. The underlying logic is that ALQO strives to strike an ideal balance between the number of masternodes operating on the network and the number of coins being staked at any given time. With too few masternodes, advanced services such as anonymity, voting, and instant transaction become less available and difficult to obtain, and with too few coins available for staking, the network as a whole becomes less secure. It also reduces overall market liquidity which will be necessary to power the very large scale commercial applications planned further down the road.
 
 In order to compensate for either of these two scenarios and reach a 50%/50% masternode-locked vs. freely available staking coins equilibrium, we have introduced the Libra Effect. The Libra Effect dynamically increases the block reward paid out to masternodes, the fewer masternodes are available on the network and reduces it so that more are available, in a precise supplementary relationship. This also occurs to freely available coins for staking.
 
